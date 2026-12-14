@@ -4,3 +4,12 @@
 no_ci: true
 commands:
   test: "sh -n install.sh && shellcheck install.sh && jq empty .claude-plugin/*.json .codex-plugin/*.json .agents/plugins/*.json"
+
+review:
+  path_instructions:
+    - path: "install.*"
+      instructions: |
+        For each supported platform, trace the selected release asset to its
+        SHA-256 checksum. A missing or mismatched checksum must stop installation
+        before replacing an existing binary. Verify the documented install
+        directory override still selects the destination.
